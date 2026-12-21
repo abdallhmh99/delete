@@ -1,6 +1,6 @@
 #ifndef CAMERA_H
 #define CAMERA_H
-
+// حمابة تمنع تضمين ملف الكاميرا اكثر من مرة والاغلاق في اخر
 #include "GraphicsUtils.h"
 
 class Camera
@@ -8,8 +8,9 @@ class Camera
 private:
     float yaw, pitch, dist;
     int lastMouseX, lastMouseY;
-    bool isDragging;
-
+    bool isDragging; // هل المستخدم يضغط حالياً بزر الماوس الأيسر ويسحب لتحريك الكاميرا
+    // yaw زاوية الدوران الأفقية
+    // pitch زاوية الدوران العامودية
 public:
     Camera()
     {
@@ -26,7 +27,7 @@ public:
         dist = 9.5f;
     }
 
-    void apply() const
+    void apply() const // تقرا المتغيرات ولا تعدلها
     {
         float yawRad = yaw * PI / 180.0f;
         float pitchRad = pitch * PI / 180.0f;
@@ -40,8 +41,10 @@ public:
     {
         yaw += dYaw;
         pitch += dPitch;
-        if (pitch > 80.0f) pitch = 80.0f;
-        if (pitch < 8.0f) pitch = 8.0f;
+        if (pitch > 80.0f)
+            pitch = 80.0f;
+        if (pitch < -5.0f)
+            pitch = 8.0f;
     }
 
     void zoom(float delta)

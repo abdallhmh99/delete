@@ -38,40 +38,64 @@ inline void drawBox(float w, float h, float d, float repU = 1.0f, float repV = 1
     glBegin(GL_QUADS);
 
     glNormal3f(0, 0, 1);
-    glTexCoord2f(0, 0); glVertex3f(-x, -y, z);
-    glTexCoord2f(repU, 0); glVertex3f(x, -y, z);
-    glTexCoord2f(repU, repV); glVertex3f(x, y, z);
-    glTexCoord2f(0, repV); glVertex3f(-x, y, z);
+    glTexCoord2f(0, 0);
+    glVertex3f(-x, -y, z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(x, -y, z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(x, y, z);
+    glTexCoord2f(0, repV);
+    glVertex3f(-x, y, z);
 
     glNormal3f(0, 0, -1);
-    glTexCoord2f(0, 0); glVertex3f(x, -y, -z);
-    glTexCoord2f(repU, 0); glVertex3f(-x, -y, -z);
-    glTexCoord2f(repU, repV); glVertex3f(-x, y, -z);
-    glTexCoord2f(0, repV); glVertex3f(x, y, -z);
+    glTexCoord2f(0, 0);
+    glVertex3f(x, -y, -z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(-x, -y, -z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(-x, y, -z);
+    glTexCoord2f(0, repV);
+    glVertex3f(x, y, -z);
 
     glNormal3f(0, 1, 0);
-    glTexCoord2f(0, 0); glVertex3f(-x, y, z);
-    glTexCoord2f(repU, 0); glVertex3f(x, y, z);
-    glTexCoord2f(repU, repV); glVertex3f(x, y, -z);
-    glTexCoord2f(0, repV); glVertex3f(-x, y, -z);
+    glTexCoord2f(0, 0);
+    glVertex3f(-x, y, z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(x, y, z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(x, y, -z);
+    glTexCoord2f(0, repV);
+    glVertex3f(-x, y, -z);
 
     glNormal3f(0, -1, 0);
-    glTexCoord2f(0, 0); glVertex3f(-x, -y, -z);
-    glTexCoord2f(repU, 0); glVertex3f(x, -y, -z);
-    glTexCoord2f(repU, repV); glVertex3f(x, -y, z);
-    glTexCoord2f(0, repV); glVertex3f(-x, -y, z);
+    glTexCoord2f(0, 0);
+    glVertex3f(-x, -y, -z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(x, -y, -z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(x, -y, z);
+    glTexCoord2f(0, repV);
+    glVertex3f(-x, -y, z);
 
     glNormal3f(1, 0, 0);
-    glTexCoord2f(0, 0); glVertex3f(x, -y, z);
-    glTexCoord2f(repU, 0); glVertex3f(x, -y, -z);
-    glTexCoord2f(repU, repV); glVertex3f(x, y, -z);
-    glTexCoord2f(0, repV); glVertex3f(x, y, z);
+    glTexCoord2f(0, 0);
+    glVertex3f(x, -y, z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(x, -y, -z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(x, y, -z);
+    glTexCoord2f(0, repV);
+    glVertex3f(x, y, z);
 
     glNormal3f(-1, 0, 0);
-    glTexCoord2f(0, 0); glVertex3f(-x, -y, -z);
-    glTexCoord2f(repU, 0); glVertex3f(-x, -y, z);
-    glTexCoord2f(repU, repV); glVertex3f(-x, y, z);
-    glTexCoord2f(0, repV); glVertex3f(-x, y, -z);
+    glTexCoord2f(0, 0);
+    glVertex3f(-x, -y, -z);
+    glTexCoord2f(repU, 0);
+    glVertex3f(-x, -y, z);
+    glTexCoord2f(repU, repV);
+    glVertex3f(-x, y, z);
+    glTexCoord2f(0, repV);
+    glVertex3f(-x, y, -z);
 
     glEnd();
 }
@@ -97,10 +121,14 @@ inline void drawOctagonBase(float radius, float height)
         float nx = cosf((a1 + a2) * 0.5f);
         float nz = sinf((a1 + a2) * 0.5f);
         glNormal3f(nx, 0.0f, nz);
-        glTexCoord2f(0, 0); glVertex3f(radius * cosf(a1), -halfH, radius * sinf(a1));
-        glTexCoord2f(1, 0); glVertex3f(radius * cosf(a2), -halfH, radius * sinf(a2));
-        glTexCoord2f(1, 1); glVertex3f(radius * cosf(a2), halfH, radius * sinf(a2));
-        glTexCoord2f(0, 1); glVertex3f(radius * cosf(a1), halfH, radius * sinf(a1));
+        glTexCoord2f(0, 0);
+        glVertex3f(radius * cosf(a1), -halfH, radius * sinf(a1));
+        glTexCoord2f(1, 0);
+        glVertex3f(radius * cosf(a2), -halfH, radius * sinf(a2));
+        glTexCoord2f(1, 1);
+        glVertex3f(radius * cosf(a2), halfH, radius * sinf(a2));
+        glTexCoord2f(0, 1);
+        glVertex3f(radius * cosf(a1), halfH, radius * sinf(a1));
     }
     glEnd();
 }
@@ -117,6 +145,42 @@ inline void makeShadowMatrix(float m[16], const float plane[4], const float ligh
                 m[j * 4 + i] += dot;
         }
     }
+}
+
+inline void drawAxes(float len = 3.0f)
+{
+    glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
+
+    // رسم المحاور الثلاثة
+    glLineWidth(3.0f);
+    glBegin(GL_LINES);
+    // محور X (أحمر)
+    glColor3f(1.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, 0.02f, 0.0f);
+    glVertex3f(len, 0.02f, 0.0f);
+
+    // محور Y (أخضر)
+    glColor3f(0.0f, 1.0f, 0.0f);
+    glVertex3f(0.0f, 0.02f, 0.0f);
+    glVertex3f(0.0f, len, 0.0f);
+
+    // محور Z (أزرق)
+    glColor3f(0.0f, 0.0f, 1.0f);
+    glVertex3f(0.0f, 0.02f, 0.0f);
+    glVertex3f(0.0f, 0.02f, len);
+    glEnd();
+
+    // رسم نقطة الأصل (0, 0, 0) باللون الأصفر
+    glPointSize(10.0f);
+    glBegin(GL_POINTS);
+    glColor3f(1.0f, 1.0f, 0.0f);
+    glVertex3f(0.0f, 0.02f, 0.0f);
+    glEnd();
+
+    glLineWidth(1.0f);
+    glEnable(GL_TEXTURE_2D);
+    glEnable(GL_LIGHTING);
 }
 
 #endif

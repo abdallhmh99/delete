@@ -34,10 +34,14 @@ private:
 
         glBegin(GL_QUADS);
         glNormal3f(0, 1, 0);
-        glTexCoord2f(0, 0); glVertex3f(-6.0f, 0.0f, 5.0f);
-        glTexCoord2f(6, 0); glVertex3f(6.0f, 0.0f, 5.0f);
-        glTexCoord2f(6, 5); glVertex3f(6.0f, 0.0f, -5.0f);
-        glTexCoord2f(0, 5); glVertex3f(-6.0f, 0.0f, -5.0f);
+        glTexCoord2f(0, 0);
+        glVertex3f(-6.0f, 0.0f, 5.0f);
+        glTexCoord2f(6, 0);
+        glVertex3f(6.0f, 0.0f, 5.0f);
+        glTexCoord2f(6, 5);
+        glVertex3f(6.0f, 0.0f, -5.0f);
+        glTexCoord2f(0, 5);
+        glVertex3f(-6.0f, 0.0f, -5.0f);
         glEnd();
 
         glDisable(GL_TEXTURE_2D);
@@ -45,10 +49,14 @@ private:
         glLineWidth(2.0f);
         glColor3f(0.95f, 0.75f, 0.1f);
         glBegin(GL_LINES);
-        glVertex3f(-1.6f, 0.01f, -2.5f); glVertex3f(1.6f, 0.01f, -2.5f);
-        glVertex3f(1.6f, 0.01f, -2.5f);  glVertex3f(1.6f, 0.01f, 0.2f);
-        glVertex3f(1.6f, 0.01f, 0.2f);   glVertex3f(-1.6f, 0.01f, 0.2f);
-        glVertex3f(-1.6f, 0.01f, 0.2f);  glVertex3f(-1.6f, 0.01f, -2.5f);
+        glVertex3f(-1.6f, 0.01f, -2.5f);
+        glVertex3f(1.6f, 0.01f, -2.5f);
+        glVertex3f(1.6f, 0.01f, -2.5f);
+        glVertex3f(1.6f, 0.01f, 0.2f);
+        glVertex3f(1.6f, 0.01f, 0.2f);
+        glVertex3f(-1.6f, 0.01f, 0.2f);
+        glVertex3f(-1.6f, 0.01f, 0.2f);
+        glVertex3f(-1.6f, 0.01f, -2.5f);
         glEnd();
         glEnable(GL_LIGHTING);
         glEnable(GL_TEXTURE_2D);
@@ -91,10 +99,22 @@ private:
         glPushMatrix();
         glTranslatef(0.0f, 2.50f, 0.0f);
         glBegin(GL_TRIANGLES);
-        glNormal3f(0, 0.5f, 1);  glVertex3f(-0.22f, 0, 0.22f);  glVertex3f(0.22f, 0, 0.22f);   glVertex3f(0, 0.18f, 0);
-        glNormal3f(1, 0.5f, 0);  glVertex3f(0.22f, 0, 0.22f);   glVertex3f(0.22f, 0, -0.22f);  glVertex3f(0, 0.18f, 0);
-        glNormal3f(0, 0.5f, -1); glVertex3f(0.22f, 0, -0.22f);  glVertex3f(-0.22f, 0, -0.22f); glVertex3f(0, 0.18f, 0);
-        glNormal3f(-1, 0.5f, 0); glVertex3f(-0.22f, 0, -0.22f); glVertex3f(-0.22f, 0, 0.22f);  glVertex3f(0, 0.18f, 0);
+        glNormal3f(0, 0.5f, 1);
+        glVertex3f(-0.22f, 0, 0.22f);
+        glVertex3f(0.22f, 0, 0.22f);
+        glVertex3f(0, 0.18f, 0);
+        glNormal3f(1, 0.5f, 0);
+        glVertex3f(0.22f, 0, 0.22f);
+        glVertex3f(0.22f, 0, -0.22f);
+        glVertex3f(0, 0.18f, 0);
+        glNormal3f(0, 0.5f, -1);
+        glVertex3f(0.22f, 0, -0.22f);
+        glVertex3f(-0.22f, 0, -0.22f);
+        glVertex3f(0, 0.18f, 0);
+        glNormal3f(-1, 0.5f, 0);
+        glVertex3f(-0.22f, 0, -0.22f);
+        glVertex3f(-0.22f, 0, 0.22f);
+        glVertex3f(0, 0.18f, 0);
         glEnd();
         glPopMatrix();
         glPopMatrix();
@@ -254,17 +274,22 @@ public:
         glLoadIdentity();
         cam.apply();
 
-        if (ceilingLightOn) glEnable(GL_LIGHT0);
-        else glDisable(GL_LIGHT0);
+        if (ceilingLightOn)
+            glEnable(GL_LIGHT0);
+        else
+            glDisable(GL_LIGHT0);
         glLightfv(GL_LIGHT0, GL_POSITION, ceilingPos);
 
         glLightfv(GL_LIGHT1, GL_DIFFUSE, isRunning ? greenDiff : redDiff);
         glLightfv(GL_LIGHT1, GL_POSITION, statusPos);
 
-        if (fogOn) glEnable(GL_FOG);
-        else glDisable(GL_FOG);
+        if (fogOn)
+            glEnable(GL_FOG);
+        else
+            glDisable(GL_FOG);
 
         drawFloorAndGrid();
+        drawAxes(4.0f); // <-- أضف هذا السطر
         conveyor.draw(texMetal, texBelt, texBox, isRunning);
         drawShadows();
         drawStatusLamp();
@@ -280,28 +305,86 @@ public:
     {
         switch (key)
         {
-        case 'a': case 'A': autoMode = false; arm.rotateBase(5.0f); break;
-        case 'd': case 'D': autoMode = false; arm.rotateBase(-5.0f); break;
-        case 'w': case 'W': autoMode = false; arm.moveShoulder(4.0f); break;
-        case 's': case 'S': autoMode = false; arm.moveShoulder(-4.0f); break;
-        case 'q': case 'Q': autoMode = false; arm.moveElbow(4.0f); break;
-        case 'e': case 'E': autoMode = false; arm.moveElbow(-4.0f); break;
-        case 'o': case 'O': autoMode = false; arm.moveGrip(0.02f); break;
-        case 'c': case 'C': autoMode = false; arm.moveGrip(-0.02f); break;
-        case ' ': isRunning = !isRunning; break;
-        case 't': case 'T': autoMode = !autoMode; break;
-        case 'l': case 'L': ceilingLightOn = !ceilingLightOn; break;
-        case 'f': case 'F': fogOn = !fogOn; break;
-        case '[': if (speedFactor > 0.21f) speedFactor -= 0.2f; break;
-        case ']': if (speedFactor < 3.0f) speedFactor += 0.2f; break;
-        case '+': case '=': cam.zoom(-0.5f); break;
-        case '-': case '_': cam.zoom(0.5f); break;
-        case 'r': case 'R':
+        case 'a':
+        case 'A':
+            autoMode = false;
+            arm.rotateBase(5.0f);
+            break;
+        case 'd':
+        case 'D':
+            autoMode = false;
+            arm.rotateBase(-5.0f);
+            break;
+        case 'w':
+        case 'W':
+            autoMode = false;
+            arm.moveShoulder(4.0f);
+            break;
+        case 's':
+        case 'S':
+            autoMode = false;
+            arm.moveShoulder(-4.0f);
+            break;
+        case 'q':
+        case 'Q':
+            autoMode = false;
+            arm.moveElbow(4.0f);
+            break;
+        case 'e':
+        case 'E':
+            autoMode = false;
+            arm.moveElbow(-4.0f);
+            break;
+        case 'o':
+        case 'O':
+            autoMode = false;
+            arm.moveGrip(0.02f);
+            break;
+        case 'c':
+        case 'C':
+            autoMode = false;
+            arm.moveGrip(-0.02f);
+            break;
+        case ' ':
+            isRunning = !isRunning;
+            break;
+        case 't':
+        case 'T':
+            autoMode = !autoMode;
+            break;
+        case 'l':
+        case 'L':
+            ceilingLightOn = !ceilingLightOn;
+            break;
+        case 'f':
+        case 'F':
+            fogOn = !fogOn;
+            break;
+        case '[':
+            if (speedFactor > 0.21f)
+                speedFactor -= 0.2f;
+            break;
+        case ']':
+            if (speedFactor < 3.0f)
+                speedFactor += 0.2f;
+            break;
+        case '+':
+        case '=':
+            cam.zoom(-0.5f);
+            break;
+        case '-':
+        case '_':
+            cam.zoom(0.5f);
+            break;
+        case 'r':
+        case 'R':
             cam.reset();
             arm.reset();
             speedFactor = 1.0f;
             break;
-        case 27: exit(0); break;
+        case 27:
+            exit(0);
+            break;
         }
         glutPostRedisplay();
     }
@@ -310,10 +393,18 @@ public:
     {
         switch (key)
         {
-        case GLUT_KEY_LEFT:  cam.rotate(-5.0f, 0.0f); break;
-        case GLUT_KEY_RIGHT: cam.rotate(5.0f, 0.0f); break;
-        case GLUT_KEY_UP:    cam.rotate(0.0f, 4.0f); break;
-        case GLUT_KEY_DOWN:  cam.rotate(0.0f, -4.0f); break;
+        case GLUT_KEY_LEFT:
+            cam.rotate(-5.0f, 0.0f);
+            break;
+        case GLUT_KEY_RIGHT:
+            cam.rotate(5.0f, 0.0f);
+            break;
+        case GLUT_KEY_UP:
+            cam.rotate(0.0f, 4.0f);
+            break;
+        case GLUT_KEY_DOWN:
+            cam.rotate(0.0f, -4.0f);
+            break;
         }
         glutPostRedisplay();
     }
